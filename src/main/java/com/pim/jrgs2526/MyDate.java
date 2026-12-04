@@ -106,6 +106,10 @@ public class MyDate {
     }
 
     public void setYear(int year) {
+        //control años test myDateInvalidYear
+        if (this.day == 29 && this.month == Months.FEBRUARY && !esBisiesto(year)){
+            throw  new IllegalArgumentException(ERR_INVALID_YEAR);
+        }
         this.year = year;
     }
 
