@@ -1,5 +1,8 @@
 package com.pim.jrgs2526;
 
+import java.util.EnumSet;
+import java.util.List;
+
 public class MyDate {
 
     public static final String ERR_INVALID_YEAR = "Year value not valid";
@@ -34,6 +37,11 @@ public class MyDate {
             return null;
         }
     }
+
+    //Meses sin dia 31
+    public static final EnumSet<Months> MESES_SIN_31_DIAS = EnumSet.of(
+            Months.FEBRUARY, Months.APRIL, Months.JUNE, Months.SEPTEMBER, Months.NOVEMBER
+    );
     private int day;
     private Months month;
     private int year;
@@ -79,6 +87,13 @@ public class MyDate {
     }
 
     public void setMonth(Months month) {
+        // control meses
+        if (month == null){
+            throw new IllegalArgumentException(ERR_INVALID_MONTH);
+        }
+        if (this.day == 31 && MESES_SIN_31_DIAS.contains(month)){
+            throw  new IllegalArgumentException(ERR_INVALID_MONTH);
+        }
         this.month = month;
     }
 
