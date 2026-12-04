@@ -35,10 +35,10 @@ public class MyDate {
         }
     }
     private int day;
-    private int month;
+    private Months month;
     private int year;
 
-    //Constructor para  myDateCorrectEmptyDateTest() - estado inicial valido.
+    //Constructor estado inicial valido.
     public MyDate() {
         this.day = 1;
         this.month = Months.JANUARY;
@@ -46,7 +46,7 @@ public class MyDate {
     }
 
     //Constructor generico
-    public MyDate(int day, int month, int year) {
+    public MyDate(int day, Months month, int year) {
         this.day = day;
         this.month = month;
         this.year = year;
@@ -56,11 +56,12 @@ public class MyDate {
         return day;
     }
 
-    public int getMonth() {
+    public Months getMonth() {
         return month;
     }
 
     public int getYear() {
         return year;
     }
+    //hasta aqui para myDateCorrectEmptyDateTest()
 }
