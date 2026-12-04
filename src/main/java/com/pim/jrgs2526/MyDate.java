@@ -47,6 +47,14 @@ public class MyDate {
 
     //Constructor generico
     public MyDate(int day, Months month, int year) {
+        //Control mes null y dias validos
+        if (month == null){
+            throw new IllegalArgumentException();
+        }
+        int diasMes = diasPorMes(month);
+        if (day <1 || day > diasMes){
+            throw new IllegalArgumentException();
+        }
         this.day = day;
         this.month = month;
         this.year = year;
@@ -76,5 +84,28 @@ public class MyDate {
 
     public void setYear(int year) {
         this.year = year;
+    }
+
+    //Control de dias por mes
+    private int diasPorMes(Months month) {
+        switch (month) {
+            case JANUARY:
+            case MARCH:
+            case MAY:
+            case JULY:
+            case AUGUST:
+            case OCTOBER:
+            case DECEMBER:
+                return 31;
+            case APRIL:
+            case JUNE:
+            case SEPTEMBER:
+            case NOVEMBER:
+                return 30;
+            case FEBRUARY:
+                return 28;
+            default:
+                return 0;
+        }
     }
 }
