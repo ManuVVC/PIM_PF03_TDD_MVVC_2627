@@ -1,7 +1,6 @@
 package com.pim.jrgs2526;
 
 import java.util.EnumSet;
-import java.util.List;
 
 public class MyDate {
 
@@ -59,7 +58,7 @@ public class MyDate {
         if (month == null){
             throw new IllegalArgumentException(ERR_INVALID_DATE);
         }
-        int diasMes = diasPorMes(month,year);
+        int diasMes = maxDiasMes(month,year);
         if (day <1 || day > diasMes){
             throw new IllegalArgumentException(ERR_INVALID_DATE);
         }
@@ -87,11 +86,15 @@ public class MyDate {
     }
 
     public void setMonth(Months month) {
-        // control meses
+        // control meses test myDateInvalidMonthChange
         if (month == null){
             throw new IllegalArgumentException(ERR_INVALID_MONTH);
         }
         if (this.day == 31 && MESES_SIN_31_DIAS.contains(month)){
+            throw  new IllegalArgumentException(ERR_INVALID_MONTH);
+        }
+        // control adiciona meses test myDateInvalidMonthChange2
+        if (month == Months.FEBRUARY && this.day == 29 && !esBisiesto(this.year)){
             throw  new IllegalArgumentException(ERR_INVALID_MONTH);
         }
         this.month = month;
@@ -102,7 +105,7 @@ public class MyDate {
     }
 
     //Control de dias por mes
-    private int diasPorMes(Months month,int year) {
+    private int maxDiasMes(Months month, int year) {
         switch (month) {
             case JANUARY:
             case MARCH:
