@@ -82,6 +82,11 @@ public class MyDate {
 
 
     public void setDay(int day) {
+        //Control dias, test myDateInvalidDayChange
+        int diasMes = maxDiasMes(this.month,this.year);
+        if (day <1 || day > diasMes){
+            throw new IllegalArgumentException(ERR_INVALID_DAY);
+        }
         this.day = day;
     }
 
