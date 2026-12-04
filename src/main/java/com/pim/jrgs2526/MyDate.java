@@ -49,11 +49,11 @@ public class MyDate {
     public MyDate(int day, Months month, int year) {
         //Control mes null y dias validos
         if (month == null){
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(ERR_INVALID_DATE);
         }
-        int diasMes = diasPorMes(month);
+        int diasMes = diasPorMes(month,year);
         if (day <1 || day > diasMes){
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(ERR_INVALID_DATE);
         }
         this.day = day;
         this.month = month;
@@ -87,7 +87,7 @@ public class MyDate {
     }
 
     //Control de dias por mes
-    private int diasPorMes(Months month) {
+    private int diasPorMes(Months month,int year) {
         switch (month) {
             case JANUARY:
             case MARCH:
@@ -102,11 +102,16 @@ public class MyDate {
             case SEPTEMBER:
             case NOVEMBER:
                 return 30;
-            case FEBRUARY:
-                return 28;
+            case FEBRUARY: // Control año bisiesto
+                return esBisiesto (year) ? 29 : 28;
             default:
                 return 0;
         }
     }
-    
+
+    //metodo calculo año bisiesto
+    private boolean esBisiesto(int year) {
+        return year % 400 == 0 || (year % 4 == 0 && year % 100 != 0);
+    }
+
 }
