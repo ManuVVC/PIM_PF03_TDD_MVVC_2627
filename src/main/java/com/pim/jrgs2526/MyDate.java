@@ -34,4 +34,21 @@ public class MyDate {
             return null;
         }
     }
+    private int day;
+    private int month;
+    private int year;
+
+    //Constructor para  myDateCorrectEmptyDateTest() - estado inicial valido.
+    public MyDate() {
+        this.day = 1;
+        this.month = Months.JANUARY;
+        this.year = 2000;
+    }
+
+    //Constructor generico
+    public MyDate(int day, int month, int year) {
+        this.day = day;
+        this.month = month;
+        this.year = year;
+    }
 }

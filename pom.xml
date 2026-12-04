@@ -30,7 +30,7 @@
           <scope>test</scope>
       </dependency>
   </dependencies>
-    <build>
+  <build>
         <plugins>
             <!-- Plugin para generar reportes de tests en HTML -->
             <plugin>
@@ -43,5 +43,5 @@
                 </configuration>
             </plugin>
         </plugins>
-    </build>
+  </build>
 </project>
